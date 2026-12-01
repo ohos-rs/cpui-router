@@ -1,0 +1,31 @@
+[package]
+name = "cpui-router"
+version = "0.1.0"
+description = "A declarative routing library for CPUI applications, inspired by gpui-router and React Router."
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/ohos-rs/cpui-router"
+readme = "README.md"
+keywords = ["cpui", "router", "gui", "ui", "navigation"]
+categories = ["gui"]
+
+[dependencies]
+cpui = "0.1.2"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.rustdoc]
+broken_intra_doc_links = "warn"
+private_intra_doc_links = "warn"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+missing_safety_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+doc_markdown = "warn"
