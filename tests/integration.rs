@@ -930,3 +930,46 @@ fn calling_stateless_outlet_inside_stateful_routes_panics_loudly() {
     let mut app = BadApp(MyState);
     ctx.frame(&mut target, &mut app);
 }
+
+#[test]
+fn system_back_and_forward_inputs_and_bitmap_icons_work_in_cpui_0_2() {
+    let bitmap = cpui::Bitmap::from_rgba(1, 1, vec![255, 0, 0, 255]).unwrap();
+
+    struct TestApp {
+        router: Router,
+        bitmap: cpui::Bitmap,
+    }
+
+    impl App for TestApp {
+        fn ui(&mut self, ui: &mut Ui<'_>) {
+            let router = self.router.clone();
+            let icon = &self.bitmap;
+            router.scope(ui, |ui| {
+                use_navigate(ui).handle_system_nav();
+                ui.row().gap(4).children(|ui| {
+                    Link::new("/about", "About").icon(icon).show(ui);
+                    NavLink::new("/settings", "Settings").icon(icon).sidebar().show(ui);
+                });
+            });
+        }
+    }
+
+    let (mut target, mut ctx) = offscreen();
+    let mut app = TestApp {
+        router: Router::new(),
+        bitmap,
+    };
+    app.router.push("/about");
+    ctx.frame(&mut target, &mut app);
+    assert_eq!(app.router.pathname(), "/about");
+
+    // System Back button moves back in history.
+    ctx.input.back = true;
+    ctx.frame(&mut target, &mut app);
+    assert_eq!(app.router.pathname(), "/");
+
+    // System Forward button moves forward in history.
+    ctx.input.forward = true;
+    ctx.frame(&mut target, &mut app);
+    assert_eq!(app.router.pathname(), "/about");
+}

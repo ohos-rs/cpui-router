@@ -372,7 +372,7 @@ impl RouterInner {
 ///
 /// - Own a `Router` inside your `cpui::App` struct and activate it via [`Router::scope`] or
 ///   [`Routes::router`](crate::Routes::router).
-/// - Let [`provide`](crate::provide) or standalone [`Routes::show`](crate::Routes::show) manage
+/// - Let [`provide`] or standalone [`Routes::show`](crate::Routes::show) manage
 ///   a per-window `Router` automatically inside CPUI's window context.
 /// - Clone a `Router` into a background thread alongside [`cpui::Waker`] to navigate after async
 ///   or blocking work finishes.

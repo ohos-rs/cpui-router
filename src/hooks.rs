@@ -118,6 +118,20 @@ impl Navigator<'_, '_> {
     pub fn can_go_forward(&self) -> bool {
         self.router.can_go_forward()
     }
+
+    /// Handles system Back and Forward inputs ([`Ui::back_pressed`] and [`Ui::forward_pressed`])
+    /// from mouse side buttons or navigation keys, moving one step in history when pressed.
+    ///
+    /// Returns `true` if the location changed.
+    pub fn handle_system_nav(&mut self) -> bool {
+        if self.ui.back_pressed() {
+            self.back()
+        } else if self.ui.forward_pressed() {
+            self.forward()
+        } else {
+            false
+        }
+    }
 }
 
 /// Updates the query string of the current location, returned by [`use_set_search_params`].

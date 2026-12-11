@@ -1,6 +1,6 @@
 [package]
 name = "cpui-router"
-version = "0.1.0"
+version = "0.2.0"
 description = "A declarative routing library for CPUI applications, inspired by gpui-router and React Router."
 edition = "2024"
 rust-version = "1.89"
@@ -11,7 +11,7 @@ keywords = ["cpui", "router", "gui", "ui", "navigation"]
 categories = ["gui"]
 
 [dependencies]
-cpui = "0.1.2"
+cpui = "0.2.0"
 
 [lints.rust]
 unsafe_code = "deny"

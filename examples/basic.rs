@@ -8,6 +8,7 @@ struct BasicApp;
 impl App for BasicApp {
     fn ui(&mut self, ui: &mut Ui<'_>) {
         provide(ui, |ui| {
+            use_navigate(ui).handle_system_nav();
             ui.column().fill().p(20).gap(16).children(|ui| {
                 ui.row().w_fill().gap(8).children(|ui| {
                     ui.title("cpui-router Basic");
