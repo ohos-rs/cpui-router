@@ -11,7 +11,7 @@ A declarative routing library for [CPUI](https://cpui.io) applications, inspired
   - Optional segments: `"docs/:page?"` and `"docs/{page?}"`
   - Wildcards / splats: `"*"`, `"files/*"`, and `"{*not_match}"` (matching parent paths too, with static & index routes always outranking splats)
 - **Navigation Components**:
-  - `Link` (CPUI button link, custom `.children(...)` container, `.replace(true)`, `.state(...)`, `.relative(...)`)
+  - `Link` (CPUI button link, `IconSource` named/bitmap icons, custom `.children(...)` container, `.replace(true)`, `.state(...)`, `.relative(...)`)
   - `NavLink` (active-aware button, native `.sidebar()` mode with `SidebarItem`, `.active(|style| ...)`, `.end(true)`, `.case_sensitive(bool)`)
   - `Redirect` (and `Navigate` alias)
 - **Full Hook Suite**:
@@ -22,7 +22,7 @@ A declarative routing library for [CPUI](https://cpui.io) applications, inspired
   - `use_match(ui, pattern)` / `use_match_with(...)`
   - `use_resolved_path(ui, to)`
   - `use_search_params(ui)` & `use_set_search_params(ui)`
-  - `use_navigate(ui)` (`push`, `replace`, `back`, `forward`, `go`, `can_go_back`, `can_go_forward`)
+  - `use_navigate(ui)` (`push`, `replace`, `back`, `forward`, `go`, `can_go_back`, `can_go_forward`, `handle_system_nav`)
   - `use_navigation_type(ui)` (`Pop`, `Push`, `Replace`)
   - `use_blocker(ui, should_block)` (unsaved-changes navigation guard)
   - `use_router(ui)` (cloneable, `Send + Sync` handle for background threads + `cpui::Waker`)
@@ -53,6 +53,14 @@ A declarative routing library for [CPUI](https://cpui.io) applications, inspired
 | `useBlocker(when)` | — | `use_blocker(ui, should_block)` |
 
 ## Quick Start
+
+Add `cpui` and `cpui-router` to `Cargo.toml`:
+
+```toml
+[dependencies]
+cpui = "0.2"
+cpui-router = "0.2.0"
+```
 
 ### Stateless Routes
 

@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::fmt::Display;
 
 use cpui::accesskit::Role;
-use cpui::{ButtonVariant, CursorIcon, IconName, Response, Sizing, Style, Ui, Widget};
+use cpui::{ButtonVariant, CursorIcon, IconSource, Response, Sizing, Style, Ui, Widget};
 
 use crate::hooks::use_navigate;
 use crate::location::{Relative, is_child_path, normalize_pathname, same_path, split_target};
@@ -60,8 +60,8 @@ pub struct Link {
     replace: bool,
     variant: ButtonVariant,
     size: ControlSize,
-    icon: Option<IconName>,
-    icon_end: Option<IconName>,
+    icon: Option<IconSource>,
+    icon_end: Option<IconSource>,
     width: Option<Sizing>,
     disabled: bool,
     container_style: Option<Style>,
@@ -191,17 +191,19 @@ impl Link {
         self
     }
 
-    /// Shows `icon` before the link text.
+    /// Shows `icon` (an [`IconName`](cpui::IconName) or [`&Bitmap`](cpui::Bitmap)) before the
+    /// link text.
     #[must_use]
-    pub fn icon(mut self, icon: IconName) -> Self {
-        self.icon = Some(icon);
+    pub fn icon(mut self, icon: impl Into<IconSource>) -> Self {
+        self.icon = Some(icon.into());
         self
     }
 
-    /// Shows `icon` after the link text.
+    /// Shows `icon` (an [`IconName`](cpui::IconName) or [`&Bitmap`](cpui::Bitmap)) after the link
+    /// text.
     #[must_use]
-    pub fn icon_end(mut self, icon: IconName) -> Self {
-        self.icon_end = Some(icon);
+    pub fn icon_end(mut self, icon: impl Into<IconSource>) -> Self {
+        self.icon_end = Some(icon.into());
         self
     }
 
@@ -477,16 +479,18 @@ impl NavLink {
         self
     }
 
-    /// Shows `icon` before the label.
+    /// Shows `icon` (an [`IconName`](cpui::IconName) or [`&Bitmap`](cpui::Bitmap)) before the
+    /// label.
     #[must_use]
-    pub fn icon(mut self, icon: IconName) -> Self {
+    pub fn icon(mut self, icon: impl Into<IconSource>) -> Self {
         self.link = self.link.icon(icon);
         self
     }
 
-    /// Shows `icon` after the label (in button mode).
+    /// Shows `icon` (an [`IconName`](cpui::IconName) or [`&Bitmap`](cpui::Bitmap)) after the label
+    /// (in button mode).
     #[must_use]
-    pub fn icon_end(mut self, icon: IconName) -> Self {
+    pub fn icon_end(mut self, icon: impl Into<IconSource>) -> Self {
         self.link = self.link.icon_end(icon);
         self
     }
